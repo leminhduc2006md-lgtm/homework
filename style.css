@@ -1,0 +1,189 @@
+/* ==========================================================================
+   1. ĐỊNH DẠNG CHUNG & BOX MODEL
+   ========================================================================== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* Khử khoảng cách mặc định của các tiêu đề */
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+/* Container bọc nội dung chính để canh lề đều và đẹp */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ==========================================================================
+   2. NÚT SKIP TO MAIN CONTENT (Yêu cầu ẩn/hiện khi focus)
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -100px; /* Đẩy hoàn toàn nút ra khỏi màn hình mặc định */
+  left: 20px;
+  background-color: #ff4500;
+  color: #ffffff;
+  padding: 12px 24px;
+  z-index: 999;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: top 0.2s ease;
+}
+
+/* Xuất hiện ngay lập tức khi người dùng nhấn phím Tab (Focus) */
+.skip-link:focus {
+  top: 20px;
+}
+
+/* ==========================================================================
+   3. THANH ĐIỀU HƯỚNG - NAVIGATION (Sử dụng Flexbox và >3 thuộc tính)
+   ========================================================================== */
+.main-nav ul {
+  display: flex;               /* 1. Kích hoạt Flexbox */
+  justify-content: center;     /* 2. Căn giữa các mục điều hướng */
+  list-style: none;            /* 3. Bỏ dấu chấm tròn danh sách */
+  background-color: #1a1a1a;   /* 4. Màu nền tối sang trọng */
+  margin: 0;
+  padding: 15px 0;             /* 5. Tạo khoảng cách trên dưới */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.main-nav li {
+  margin: 0 15px;
+}
+
+.main-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 16px;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+/* Hiệu ứng tương tác hover mượt mà trên thanh điều hướng */
+.main-nav a:hover {
+  color: #ff4500;
+}
+
+/* ==========================================================================
+   4. BỐ CỤC GRID & HÌNH ẢNH TRÊN TRANG GALLERY (Yêu cầu Grid, Box Model, Nth-child, Hover)
+   ========================================================================== */
+.keyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Định hình layout 2 cột bằng nhau */
+  gap: 30px;                             /* Khoảng cách giữa các ô lưới */
+  margin-top: 30px;
+}
+
+/* Định dạng Box Model nghiêm ngặt cho toàn bộ hình ảnh trong Grid */
+.keyboard-grid img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;               /* Cắt ảnh vừa vặn khung hình không bị méo */
+  
+  /* Các thuộc tính bắt buộc của Box Model */
+  border: 4px solid #dddddd;       /* 1. Thuộc tính Border */
+  padding: 10px;                   /* 2. Thuộc tính Padding */
+  background-color: #ffffff;
+  box-sizing: border-box;          /* Đảm bảo tính toán kích thước chuẩn xác */
+  
+  /* Chuẩn bị hiệu ứng chuyển động mượt mà */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Sử dụng cấu trúc Selector :nth-child để bo góc xen kẽ (Yêu cầu nâng cao) */
+/* Các hình ảnh ở vị trí lẻ (1, 3, 5): Bo góc nhẹ */
+.keyboard-grid img:nth-child(odd) {
+  border-radius: 8px;              /* 3. Thuộc tính Border-radius */
+}
+
+/* Các hình ảnh ở vị trí chẵn (2, 4): Bo góc tròn sâu mạnh mẽ */
+.keyboard-grid img:nth-child(even) {
+  border-radius: 35px;             /* 3. Thuộc tính Border-radius */
+}
+
+/* Hiệu ứng tương tác :hover tạo chuyển động thú vị cho hình ảnh */
+.keyboard-grid img:hover {
+  transform: scale(1.04);                    /* Phóng to ảnh tinh tế */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); /* Đổ bóng sâu tạo cảm giác nổi */
+  border-color: #ff4500;                     /* Đổi màu viền sang cam rực rỡ */
+}
+
+/* ==========================================================================
+   5. CÁC THÀNH PHẦN PHỤ (Trang chủ & Trang Liên hệ)
+   ========================================================================== */
+.hero-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border: 4px solid #dddddd;
+  padding: 10px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin-bottom: 25px;
+}
+
+.intro-section, .form-section {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Định dạng Form liên hệ cơ bản */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.contact-form input, .contact-form textarea {
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.contact-form button {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #ff4500;
+}
+
+/* Footer chân trang */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  margin-top: 40px;
+  font-size: 14px;
+}
